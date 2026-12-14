@@ -1,0 +1,47 @@
+Docker Steps
+
+docker ps
+docker ps -a
+
+docker images
+
+docker run [IMAGE NAME]
+docker stop [CONTAINER ID]
+docker start [CONTAINER ID]
+
+docker run -it [IMAGE NAME]   #Interactive mode which gives cmd
+
+docker container prune     # Remove inactive containers
+
+
+
+
+========== APPLICATION ==========
+Make Dockerfile:
+- Base Image
+- Working Directory
+- Copy files
+- Expose port
+- Startup command
+
+Create Image:
+docker build .                            # Random name of he image
+docker build -t [NAME OF THE IMAGE] .     # Name of the image
+
+docker run [IMAGE NAME]
+docker run -p 8080:8080 [IMAGE NAME]      # Mapping 8080 to container 8080
+docker run -d -p 8080:8080 [IMAGE NAME]   # Running in background
+
+Env config
+
+docker run -d -e SERVER_PORT=9090 -p 8080:9090 [IMAGE NAME]
+
+docker run -d -v name-vol:[WORKDIR] -e SERVER_PORT=9090 -p 8080:9090 docker-demo:1.0    # Create volume
+
+
+====== Docker Compose ======
+It helps to reduce to short command in daily life using yaml file
+
+docker compose up
+docker compose up -d     # In background
+docker compose down
